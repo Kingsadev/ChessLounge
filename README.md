@@ -12,6 +12,8 @@ The repository's GitHub Pages site can serve the static client directly from the
 
 The client uses the Lichess OAuth authorization-code flow with PKCE and requests only the `board:play` scope. It keeps the access token in the browser's session storage and revokes it on sign-out. It currently supports unrated standard random seeks through Lichess's public player pool. Lichess's Board API requires Rapid time controls (10 minutes or longer) for public seeks; variants, direct challenges, and ChessLounge user accounts are not implemented.
 
+The board uses the Cburnett SVG chess pieces by Colin M. L. Burnett; their GPLv2-or-later license is included at [`docs/pieces/cburnett/COPYING`](docs/pieces/cburnett/COPYING).
+
 ## About the upstream Lila server
 
 It features a [search engine](https://lichess.org/games/search),

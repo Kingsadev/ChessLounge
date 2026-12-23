@@ -4,19 +4,13 @@ const TOKEN_KEY = 'chesslounge-access-token';
 const OAUTH_KEY_PREFIX = 'chesslounge-oauth-transaction:';
 const OAUTH_TRANSACTION_TTL = 10 * 60 * 1000;
 const FILES = 'abcdefgh';
-const GLYPHS = {
-  K: '♔',
-  Q: '♕',
-  R: '♖',
-  B: '♗',
-  N: '♘',
-  P: '♙',
-  k: '♚',
-  q: '♛',
-  r: '♜',
-  b: '♝',
-  n: '♞',
-  p: '♟',
+const PIECE_NAMES = {
+  K: 'king',
+  Q: 'queen',
+  R: 'rook',
+  B: 'bishop',
+  N: 'knight',
+  P: 'pawn',
 };
 
 const $ = id => document.getElementById(id);
@@ -304,7 +298,7 @@ function startFen(fen) {
     for (const char of rank) {
       if (char >= '1' && char <= '8') {
         for (let count = Number(char); count > 0; count--) row.push('');
-      } else if (GLYPHS[char]) row.push(char);
+      } else if (PIECE_NAMES[char.toUpperCase()]) row.push(char);
       else throw new Error('This game contains an unsupported piece.');
     }
     if (row.length !== 8) throw new Error('Lichess sent an invalid board position.');
@@ -382,11 +376,35 @@ function renderBoard() {
       square.type = 'button';
       square.className = `square ${(row + file) % 2 ? 'square-dark' : 'square-light'}`;
       square.setAttribute('role', 'gridcell');
-      square.setAttribute('aria-label', `${name}${piece ? ` ${piece}` : ''}`);
+      square.setAttribute(
+        'aria-label',
+        `${name}${piece ? ` ${piece === piece.toUpperCase() ? 'white' : 'black'} ${PIECE_NAMES[piece.toUpperCase()]}` : ''}`,
+      );
       square.dataset.square = name;
       if (selectedSquare === name) square.classList.add('selected');
       if (lastMove.slice(0, 2) === name || lastMove.slice(2, 4) === name) square.classList.add('last-move');
-      square.textContent = piece ? GLYPHS[piece] : '';
+      if (piece) {
+        const image = document.createElement('img');
+        image.className = 'piece';
+        image.src = `./pieces/cburnett/${piece === piece.toUpperCase() ? 'w' : 'b'}${piece.toUpperCase()}.svg`;
+        image.alt = '';
+        image.draggable = false;
+        square.append(image);
+      }
+      if (viewFile === 0) {
+        const rank = document.createElement('span');
+        rank.className = 'coordinate coordinate-rank';
+        rank.setAttribute('aria-hidden', 'true');
+        rank.textContent = name[1];
+        square.append(rank);
+      }
+      if (viewRow === 7) {
+        const fileCoordinate = document.createElement('span');
+        fileCoordinate.className = 'coordinate coordinate-file';
+        fileCoordinate.setAttribute('aria-hidden', 'true');
+        fileCoordinate.textContent = name[0];
+        square.append(fileCoordinate);
+      }
       square.disabled = !canMove;
       square.addEventListener('click', () => void onSquare(name, piece));
       fragment.append(square);

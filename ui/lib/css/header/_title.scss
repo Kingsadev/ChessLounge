@@ -41,6 +41,12 @@
     }
   }
 
+  .chesslounge-rook {
+    color: $c-font;
+    font-family: 'DejaVu Sans', 'Noto Sans Symbols', serif;
+    line-height: 1;
+  }
+
   @media (max-width: at-most($xx-small)) {
     display: none;
   }

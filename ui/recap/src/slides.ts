@@ -27,7 +27,7 @@ import { countAll, countUp, typeText } from './scope';
 import { formatDuration, perfLabel } from './util';
 import { galaxy, layoutBubbles, pilePieces } from './visuals';
 
-const logo = () => site.asset.url('logo/lichess-white.svg');
+const logo = () => site.asset.url('images/chesslounge-rook-invert.svg');
 
 const perfIcon = (key: Perf) => `<i class="perf-icon" data-icon="${perfIcons[key]}"></i>`;
 

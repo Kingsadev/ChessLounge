@@ -29,19 +29,20 @@ Allow: /game/export/gif/thumbnail/
 """
 
   val manifest = Json.obj(
-    "name" -> net.domain,
-    "short_name" -> "Lichess",
+    "name" -> net.siteName,
+    "short_name" -> net.siteName,
     "start_url" -> "/",
     "display" -> "standalone",
     "background_color" -> "#161512",
     "theme_color" -> "#161512",
-    "description" -> "The (really) free, no-ads, open source chess server.",
-    "icons" -> List(32, 64, 128, 192, 256, 512, 1024).map: size =>
+    "description" -> "A free online chess platform.",
+    "icons" -> List(
       Json.obj(
-        "src" -> s"//${net.domain}/assets/logo/lichess-favicon-$size.png",
-        "sizes" -> s"${size}x$size",
-        "type" -> "image/png"
-      ),
+        "src" -> "/assets/images/chesslounge-rook.svg",
+        "sizes" -> "any",
+        "type" -> "image/svg+xml"
+      )
+    ),
     "related_applications" -> Json.arr(
       Json.obj(
         "platform" -> "play",

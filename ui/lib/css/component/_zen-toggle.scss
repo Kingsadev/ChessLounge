@@ -13,12 +13,7 @@
     flex: 0 0 4em;
     height: 4em;
     padding: 1em;
-    background: center no-repeat url('../logo/lichess-white.svg');
-
-    @include if-light {
-      background-image: url('../logo/lichess.svg');
-    }
-
+    background: center no-repeat url('/assets/images/chesslounge-rook.svg');
     background-size: 2em;
     opacity: 0.5;
 

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://lichess.org; base-uri 'self'; object-src 'none'" />
+    <meta name="theme-color" content="#17151f" />
+    <title>ChessLounge — play on Lichess</title>
+    <link rel="icon" href="./rook.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./">
+          <img src="./rook.svg" alt="" />
+          <span>ChessLounge</span>
+        </a>
+        <div class="account">
+          <span id="account-name" class="account-name"></span>
+          <button id="login" class="button button-primary" type="button">Sign in with Lichess</button>
+          <button id="logout" class="button button-quiet" type="button" hidden>Sign out</button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">Lichess-powered play</p>
+        <h1>Chess, in your lounge.</h1>
+        <p>
+          Sign in with Lichess to find a game. Lichess runs the game and keeps your account data; ChessLounge
+          is the interface.
+        </p>
+      </section>
+
+      <section class="play-layout" aria-label="Play chess">
+        <div class="board-wrap">
+          <div class="player-row">
+            <span id="opponent-name">Opponent</span>
+            <strong id="black-clock" class="clock">—:——</strong>
+          </div>
+          <div id="board" class="board" role="grid" aria-label="Chess board"></div>
+          <div class="player-row">
+            <span id="player-name">You</span>
+            <strong id="white-clock" class="clock">—:——</strong>
+          </div>
+          <div class="board-actions">
+            <a
+              id="lichess-game"
+              class="button button-quiet"
+              href="https://lichess.org"
+              target="_blank"
+              rel="noopener"
+              hidden
+              >Open on Lichess</a
+            >
+            <button id="resign" class="button button-danger" type="button" disabled>Resign</button>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <p class="eyebrow">Your next game</p>
+          <h2>Find an opponent</h2>
+          <form id="seek-form">
+            <label for="minutes">Time control</label>
+            <div class="form-row">
+              <select id="minutes" name="minutes">
+                <option value="3">3 minutes</option>
+                <option value="5" selected>5 minutes</option>
+                <option value="10">10 minutes</option>
+              </select>
+              <label class="increment-label" for="increment">+ seconds</label>
+              <select id="increment" name="increment" aria-label="Increment in seconds">
+                <option value="0" selected>0</option>
+                <option value="2">2</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <label for="promotion">Promote pawns to</label>
+            <select id="promotion" name="promotion" class="promotion-select" aria-label="Promotion piece">
+              <option value="q" selected>Queen</option>
+              <option value="r">Rook</option>
+              <option value="b">Bishop</option>
+              <option value="n">Knight</option>
+            </select>
+            <button id="seek" class="button button-primary button-wide" type="submit" disabled>
+              Find a game
+            </button>
+            <button id="cancel-seek" class="button button-quiet button-wide" type="button" hidden>
+              Cancel search
+            </button>
+          </form>
+          <p id="status" class="status" role="status" aria-live="polite">Sign in to start playing.</p>
+          <p id="error" class="error" role="alert" hidden></p>
+          <p class="fine-print">
+            Unrated standard chess. Keep this tab open while searching and playing. Your Lichess access token
+            stays in this browser session.
+          </p>
+        </aside>
+      </section>
+      <footer>
+        Games are played on Lichess using its
+        <a href="https://lichess.org/api#tag/Board" target="_blank" rel="noopener">Board API</a>.
+        <a href="https://github.com/Kingsadev/ChessLounge" target="_blank" rel="noopener">Source</a>
+      </footer>
+    </main>
+  </body>
+</html>

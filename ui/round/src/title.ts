@@ -6,7 +6,7 @@ const initialTitle = document.title;
 
 let curFaviconIdx = 0;
 
-const F = ['/assets/logo/lichess-favicon.svg', '/assets/logo/lichess-favicon-invert.svg'].map(
+const F = ['/assets/images/chesslounge-rook.svg', '/assets/images/chesslounge-rook-invert.svg'].map(
   (path, i) => () => {
     if (curFaviconIdx !== i) {
       (document.getElementById('favicon') as HTMLAnchorElement).href = path;

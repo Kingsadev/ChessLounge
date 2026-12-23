@@ -77,7 +77,7 @@ object page:
               content := p.openGraph.fold(trans.site.siteDescription.txt())(o => o.description),
               name := "description"
             ),
-            link(rel := "mask-icon", href := staticAssetPath("logo/lichess.svg"), attr("color") := "black"),
+            link(rel := "mask-icon", href := staticAssetPath("images/chesslounge-rook.svg"), attr("color") := "#6b55c7"),
             favicons,
             (p.flags(PageFlags.noRobots) || !netConfig.crawlable).option(noRobots),
             noTranslate,

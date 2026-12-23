@@ -46,12 +46,8 @@
       display: block;
       width: 64px;
       height: 64px;
-      background: center no-repeat url('../logo/lichess-white.svg');
+      background: center no-repeat url('/assets/images/chesslounge-rook.svg');
       background-size: contain;
-
-      @include if-light {
-        background-image: url('../logo/lichess.svg');
-      }
     }
 
     &__name {

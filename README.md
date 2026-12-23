@@ -1,23 +1,18 @@
-<h1>
-  <a href="https://lichess.org">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lichess-org/files/refs/heads/lichess/Streamer%20Kit/lichesslogowhite.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/lichess-org/files/refs/heads/lichess/Streamer%20Kit/lichesslogo.svg">
-      <img width="40" align="left" alt="Lichess logo" src="https://raw.githubusercontent.com/lichess-org/files/refs/heads/lichess/Streamer%20Kit/lichesslogo.svg">
-    </picture>
-    <span align="left">lichess.org<spn>
-  </a>
-</h1>
+# ChessLounge
 
-[![Crowdin](https://d322cqt584bo4o.cloudfront.net/lichess/localized.svg)](https://crowdin.com/project/lichess)
-[![Mastodon](https://img.shields.io/mastodon/follow/109298525492334687?domain=mastodon.online)](https://mastodon.online/@lichess)
-[![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?logo=bluesky&logoColor=fff)](https://bsky.app/profile/lichess.org)
-[![Discord](https://img.shields.io/discord/280713822073913354?label=Discord&logo=discord&style=flat)](https://discord.gg/lichess)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/lichess-org/lila)
+ChessLounge is a chess platform project based on [Lichess Lila](https://github.com/lichess-org/lila). The static client in [`docs/`](docs/) signs in with Lichess OAuth and plays unrated standard games through Lichess's Board API. Games and account data stay on Lichess; the client does not need a ChessLounge game backend. The full Lila server source remains in this repository as upstream project code.
 
-<img src="https://raw.githubusercontent.com/lichess-org/lila/master/public/images/home-bicolor.png" alt="Lichess homepage" title="Lichess comes with light and dark theme, this screenshot shows both." />
+## Deploy the static client with GitHub Pages
 
-Lila (li[chess in sca]la) is a free online chess game server focused on [realtime](https://lichess.org/games) gameplay and ease of use.
+The repository's GitHub Pages site can serve the static client directly from the `docs/` folder on the `master` branch:
+
+1. Push the `docs/` files to GitHub.
+2. In **Settings → Pages**, choose **Deploy from a branch**, select `master` and `/docs`, then save.
+3. Open `https://kingsadev.github.io/ChessLounge/` and select **Sign in with Lichess**.
+
+The client uses the Lichess OAuth authorization-code flow with PKCE and requests only the `board:play` scope. It keeps the access token in the browser's session storage and revokes it on sign-out. It currently supports unrated standard random seeks; variants, direct challenges, and ChessLounge user accounts are not implemented.
+
+## About the upstream Lila server
 
 It features a [search engine](https://lichess.org/games/search),
 [computer analysis](https://lichess.org/ief49lif) distributed with [fishnet](https://github.com/lichess-org/fishnet),

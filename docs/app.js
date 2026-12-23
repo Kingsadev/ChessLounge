@@ -1,7 +1,8 @@
 const API = 'https://lichess.org/api';
 const CLIENT_ID = `${location.host}${new URL('./', location.href).pathname}`;
 const TOKEN_KEY = 'chesslounge-access-token';
-const OAUTH_KEY = 'chesslounge-oauth-transaction';
+const OAUTH_KEY_PREFIX = 'chesslounge-oauth-transaction:';
+const OAUTH_TRANSACTION_TTL = 10 * 60 * 1000;
 const FILES = 'abcdefgh';
 const GLYPHS = {
   K: '♔',
@@ -120,7 +121,10 @@ async function login() {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
   const challenge = base64Url(new Uint8Array(digest));
   const redirectUri = new URL('./', location.href).href;
-  sessionStorage.setItem(OAUTH_KEY, JSON.stringify({ verifier, state, redirectUri }));
+  localStorage.setItem(
+    `${OAUTH_KEY_PREFIX}${state}`,
+    JSON.stringify({ verifier, state, redirectUri, createdAt: Date.now() }),
+  );
 
   const authorize = new URL('https://lichess.org/oauth');
   authorize.search = new URLSearchParams({
@@ -142,12 +146,27 @@ async function finishLogin() {
   const oauthError = params.get('error_description') || params.get('error');
   if (!code && !oauthError) return;
 
-  const transaction = JSON.parse(sessionStorage.getItem(OAUTH_KEY) || 'null');
-  sessionStorage.removeItem(OAUTH_KEY);
+  const transactionKey = returnedState ? `${OAUTH_KEY_PREFIX}${returnedState}` : undefined;
+  const transactionValue = transactionKey ? localStorage.getItem(transactionKey) : null;
+  if (transactionKey) localStorage.removeItem(transactionKey);
   history.replaceState(null, '', location.pathname);
 
   if (oauthError) throw new Error(`Lichess authorization failed: ${oauthError}`);
-  if (!transaction || !returnedState || returnedState !== transaction.state) {
+  let transaction;
+  try {
+    transaction = transactionValue ? JSON.parse(transactionValue) : undefined;
+  } catch {
+    throw new Error('The saved Lichess sign-in request is unreadable. Please try signing in again.');
+  }
+  if (
+    !transaction ||
+    !returnedState ||
+    returnedState !== transaction.state ||
+    !transaction.verifier ||
+    !transaction.redirectUri ||
+    !transaction.createdAt ||
+    Date.now() - transaction.createdAt > OAUTH_TRANSACTION_TTL
+  ) {
     throw new Error('The Lichess sign-in response could not be verified. Please try again.');
   }
 

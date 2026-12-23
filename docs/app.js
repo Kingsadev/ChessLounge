@@ -543,6 +543,11 @@ async function seek(event) {
   if (!accessToken || seekController) return;
   clearError();
   try {
+    const minutes = Number($('minutes').value);
+    const increment = Number($('increment').value);
+    if (!Number.isFinite(minutes) || minutes < 10 || minutes > 180) {
+      throw new Error('Lichess public Board API seeks require a Rapid time control of at least 10 minutes.');
+    }
     await ensureEvents();
     if (activeGame && gameState?.status === 'started') {
       throw new Error('Finish your active game before searching for another.');
@@ -551,10 +556,10 @@ async function seek(event) {
     seekController = controller;
     els.seek.hidden = true;
     els.cancelSeek.hidden = false;
-    setStatus('Looking for an opponent… Keep this tab open.');
+    setStatus('Joining Lichess’s public queue… Keep this tab open.');
     const body = new URLSearchParams({
-      time: $('minutes').value,
-      increment: $('increment').value,
+      time: String(minutes),
+      increment: String(increment),
       rated: 'false',
       variant: 'standard',
     });

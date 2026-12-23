@@ -67,9 +67,9 @@
             <label for="minutes">Time control</label>
             <div class="form-row">
               <select id="minutes" name="minutes">
-                <option value="3">3 minutes</option>
-                <option value="5" selected>5 minutes</option>
-                <option value="10">10 minutes</option>
+                <option value="10" selected>10 minutes</option>
+                <option value="15">15 minutes</option>
+                <option value="20">20 minutes</option>
               </select>
               <label class="increment-label" for="increment">+ seconds</label>
               <select id="increment" name="increment" aria-label="Increment in seconds">
@@ -95,8 +95,9 @@
           <p id="status" class="status" role="status" aria-live="polite">Sign in to start playing.</p>
           <p id="error" class="error" role="alert" hidden></p>
           <p class="fine-print">
-            Unrated standard chess. Keep this tab open while searching and playing. Your Lichess access token
-            stays in this browser session.
+            This joins Lichess's public matchmaking queue with Lichess players. Board API seeks require Rapid
+            time controls (10 minutes or longer). Games are unrated standard chess. Keep this tab open while
+            searching and playing. Your Lichess access token stays in this browser session.
           </p>
         </aside>
       </section>

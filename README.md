@@ -10,7 +10,7 @@ The repository's GitHub Pages site can serve the static client directly from the
 2. In **Settings → Pages**, choose **Deploy from a branch**, select `master` and `/docs`, then save.
 3. Open `https://kingsadev.github.io/ChessLounge/` and select **Sign in with Lichess**.
 
-The client uses the Lichess OAuth authorization-code flow with PKCE and requests only the `board:play` scope. It keeps the access token in the browser's session storage and revokes it on sign-out. It currently supports unrated standard random seeks; variants, direct challenges, and ChessLounge user accounts are not implemented.
+The client uses the Lichess OAuth authorization-code flow with PKCE and requests only the `board:play` scope. It keeps the access token in the browser's session storage and revokes it on sign-out. It currently supports unrated standard random seeks through Lichess's public player pool. Lichess's Board API requires Rapid time controls (10 minutes or longer) for public seeks; variants, direct challenges, and ChessLounge user accounts are not implemented.
 
 ## About the upstream Lila server
 

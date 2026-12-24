@@ -134,6 +134,44 @@ button {
   padding: 1.35rem 1.25rem 2.5rem;
 }
 
+.feature-page {
+  width: min(760px, 100%);
+  min-height: 360px;
+  align-self: start;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 3px;
+  background: var(--box-bg);
+  box-shadow: 0 1px 3px #0002;
+}
+
+.feature-eyebrow {
+  color: #a6c34d;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.feature-page h1 {
+  margin: 0.65rem 0 0.4rem;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.feature-description,
+.feature-note {
+  max-width: 38rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.feature-note {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1rem;
+  border-inline-start: 3px solid var(--accent);
+  background: #ffffff08;
+  font-size: 0.88rem;
+}
+
 .side-nav {
   position: sticky;
   top: 68px;
@@ -766,6 +804,11 @@ a:focus-visible {
   .play-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.8rem;
+  }
+
+  .feature-page {
+    width: 100%;
+    min-height: 280px;
   }
 
   .board-column {

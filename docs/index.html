@@ -20,14 +20,12 @@
           <span>ChessLounge</span>
         </a>
         <nav class="topnav" aria-label="Main navigation">
-          <a class="nav-link active" href="./" aria-current="page">Play</a>
-          <a class="nav-link" href="https://lichess.org/training" target="_blank" rel="noopener">Puzzles</a>
-          <a class="nav-link" href="https://lichess.org/learn" target="_blank" rel="noopener">Learn</a>
-          <a class="nav-link" href="https://lichess.org/broadcast" target="_blank" rel="noopener">Watch</a>
-          <a class="nav-link" href="https://lichess.org/team" target="_blank" rel="noopener">Community</a>
-          <a class="nav-link nav-tools" href="https://lichess.org/opening" target="_blank" rel="noopener"
-            >Tools</a
-          >
+          <a class="nav-link" href="#play" data-page="play">Play</a>
+          <a class="nav-link" href="#puzzles" data-page="puzzles">Puzzles</a>
+          <a class="nav-link" href="#learn" data-page="learn">Learn</a>
+          <a class="nav-link" href="#watch" data-page="watch">Watch</a>
+          <a class="nav-link" href="#community" data-page="community">Community</a>
+          <a class="nav-link nav-tools" href="#tools" data-page="tools">Tools</a>
         </nav>
         <div class="account">
           <span id="account-name" class="account-name"></span>
@@ -38,33 +36,19 @@
 
       <div class="app-layout">
         <nav class="side-nav" aria-label="ChessLounge sections">
-          <a class="side-link active" href="./" aria-current="page"><span class="side-icon">♟</span> Play</a>
-          <a class="side-link" href="https://lichess.org/training" target="_blank" rel="noopener"
+          <a class="side-link" href="#play" data-page="play"><span class="side-icon">♟</span> Play</a>
+          <a class="side-link" href="#puzzles" data-page="puzzles"
             ><span class="side-icon">◈</span> Puzzles</a
           >
-          <a class="side-link" href="https://lichess.org/learn" target="_blank" rel="noopener"
-            ><span class="side-icon">▤</span> Learn</a
-          >
-          <a class="side-link" href="https://lichess.org/broadcast" target="_blank" rel="noopener"
-            ><span class="side-icon">◉</span> Watch</a
-          >
-          <a class="side-link" href="https://lichess.org/team" target="_blank" rel="noopener"
-            ><span class="side-icon">♙</span> Community</a
-          >
-          <a class="side-link" href="https://lichess.org/opening" target="_blank" rel="noopener"
-            ><span class="side-icon">⌕</span> Tools</a
-          >
+          <a class="side-link" href="#learn" data-page="learn"><span class="side-icon">▤</span> Learn</a>
+          <a class="side-link" href="#watch" data-page="watch"><span class="side-icon">◉</span> Watch</a>
+          <a class="side-link" href="#community" data-page="community">
+            <span class="side-icon">♙</span> Community
+          </a>
+          <a class="side-link" href="#tools" data-page="tools"><span class="side-icon">⌕</span> Tools</a>
           <div class="side-divider"></div>
-          <a
-            class="side-link side-secondary"
-            href="https://lichess.org/tournament"
-            target="_blank"
-            rel="noopener"
-            >Tournaments</a
-          >
-          <a class="side-link side-secondary" href="https://lichess.org/study" target="_blank" rel="noopener"
-            >Studies</a
-          >
+          <a class="side-link side-secondary" href="#tournaments" data-page="tournaments">Tournaments</a>
+          <a class="side-link side-secondary" href="#studies" data-page="studies">Studies</a>
           <div class="side-note">
             <span class="online-dot"></span>
             <span>Powered by Lichess</span>
@@ -78,7 +62,7 @@
           >
         </nav>
 
-        <main class="play-layout" aria-label="Play chess">
+        <main id="play-page" class="play-layout" aria-label="Play chess">
           <section class="board-column" aria-label="Chess game">
             <div class="player-row player-top">
               <div class="player-identity">
@@ -99,22 +83,13 @@
             </div>
             <div class="board-actions">
               <button id="resign" class="button button-quiet" type="button" disabled>Resign</button>
-              <a
-                id="lichess-game"
-                class="button button-quiet"
-                href="https://lichess.org"
-                target="_blank"
-                rel="noopener"
-                hidden
-                >View on Lichess ↗</a
-              >
             </div>
           </section>
 
           <aside class="game-panel">
             <nav class="panel-tabs" aria-label="Play options">
-              <span class="panel-tab active" aria-current="page">Quick pairing</span>
-              <a class="panel-tab" href="https://lichess.org/lobby" target="_blank" rel="noopener">Lobby</a>
+              <span class="panel-tab active" data-page="play" aria-current="page">Quick pairing</span>
+              <a class="panel-tab" href="#lobby" data-page="lobby">Lobby</a>
             </nav>
             <section class="panel-section">
               <div class="panel-heading">
@@ -172,13 +147,23 @@
             <section class="panel-footer">
               <p>Casual · Unrated · Standard chess</p>
               <p>
-                Powered by the
-                <a href="https://lichess.org/api#tag/Board" target="_blank" rel="noopener"
-                  >Lichess Board API</a
-                >. Piece art: Cburnett (<a href="./pieces/cburnett/COPYING">GPLv2+ license</a>).
+                Games run through the Lichess Board API. Piece art: Cburnett (<a
+                  href="./pieces/cburnett/COPYING"
+                  >GPLv2+ license</a
+                >).
               </p>
             </section>
           </aside>
+        </main>
+        <main id="feature-page" class="feature-page" aria-live="polite" hidden>
+          <span class="feature-eyebrow">ChessLounge</span>
+          <h1 id="feature-title"></h1>
+          <p id="feature-description" class="feature-description"></p>
+          <p class="feature-note">
+            This section has not been ported into the static ChessLounge client yet. The Lila pages in this
+            repository depend on the Scala server and database, so they cannot run on GitHub Pages as-is.
+          </p>
+          <a class="button button-primary" href="#play" data-page="play">Back to Play</a>
         </main>
       </div>
     </div>

@@ -33,7 +33,21 @@ const els = {
   panelTitle: $('panel-title'),
   gameActions: $('game-actions'),
   resign: $('resign'),
-  lichessGame: $('lichess-game'),
+  playPage: $('play-page'),
+  featurePage: $('feature-page'),
+  featureTitle: $('feature-title'),
+  featureDescription: $('feature-description'),
+};
+
+const featurePages = {
+  puzzles: ['Puzzles', 'Puzzle training is being brought into ChessLounge.'],
+  learn: ['Learn', 'Chess lessons are being brought into ChessLounge.'],
+  watch: ['Watch', 'Broadcasts are being brought into ChessLounge.'],
+  community: ['Community', 'Teams and community features are being brought into ChessLounge.'],
+  tools: ['Tools', 'Analysis and opening tools are being brought into ChessLounge.'],
+  tournaments: ['Tournaments', 'Tournament pages are being brought into ChessLounge.'],
+  studies: ['Studies', 'Study pages are being brought into ChessLounge.'],
+  lobby: ['Lobby', 'The ChessLounge lobby is being built around the Lichess player pool.'],
 };
 
 let accessToken;
@@ -65,6 +79,27 @@ function setStatus(message) {
   els.status.textContent = message;
 }
 
+function renderRoute() {
+  const requestedPage = location.hash.slice(1) || 'play';
+  const page =
+    requestedPage === 'play' || Object.prototype.hasOwnProperty.call(featurePages, requestedPage)
+      ? requestedPage
+      : 'play';
+  const isFeaturePage = page !== 'play';
+
+  els.playPage.hidden = isFeaturePage;
+  els.featurePage.hidden = !isFeaturePage;
+  if (isFeaturePage) {
+    [els.featureTitle.textContent, els.featureDescription.textContent] = featurePages[page];
+  }
+  document.querySelectorAll('[data-page]').forEach(link => {
+    const isCurrentPage = link.dataset.page === page;
+    link.classList.toggle('active', isCurrentPage);
+    if (isCurrentPage) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
 function getToken() {
   const storedValue = sessionStorage.getItem(TOKEN_KEY);
   if (!storedValue) return undefined;
@@ -94,7 +129,6 @@ function setLoggedIn(token) {
   if (!accessToken) {
     els.resign.disabled = true;
     els.board.replaceChildren();
-    els.lichessGame.hidden = true;
     els.gameActions.hidden = true;
   }
 }
@@ -418,10 +452,8 @@ function renderBoard() {
   }
   els.board.replaceChildren(fragment);
   els.resign.disabled = !activeGame || gameState?.status !== 'started';
-  els.lichessGame.hidden = !activeGame;
   els.gameActions.hidden = !activeGame || gameState?.status !== 'started';
   els.panelTitle.textContent = activeGame ? 'Game in progress' : 'Play chess';
-  if (activeGame) els.lichessGame.href = `https://lichess.org/${activeGame.id}`;
   renderMoveList(position.moves);
   renderClocks(position.turn);
 }
@@ -711,6 +743,8 @@ async function logout() {
 }
 
 async function init() {
+  window.addEventListener('hashchange', renderRoute);
+  renderRoute();
   els.login.addEventListener('click', () => void login().catch(error => showError(error.message)));
   els.logout.addEventListener('click', () => void logout());
   els.seekForm.addEventListener('submit', event => void seek(event));

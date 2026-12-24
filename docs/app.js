@@ -28,6 +28,10 @@ const els = {
   player: $('player-name'),
   whiteClock: $('white-clock'),
   blackClock: $('black-clock'),
+  moveList: $('move-list'),
+  moveListEmpty: $('move-list-empty'),
+  panelTitle: $('panel-title'),
+  gameActions: $('game-actions'),
   resign: $('resign'),
   lichessGame: $('lichess-game'),
 };
@@ -86,10 +90,12 @@ function setLoggedIn(token) {
   els.logout.hidden = !accessToken;
   els.accountName.textContent = token?.username || (accessToken ? 'Connected to Lichess' : '');
   els.seek.disabled = !accessToken;
+  els.seek.textContent = accessToken ? 'Play' : 'Sign in to play';
   if (!accessToken) {
     els.resign.disabled = true;
     els.board.replaceChildren();
     els.lichessGame.hidden = true;
+    els.gameActions.hidden = true;
   }
 }
 
@@ -413,8 +419,30 @@ function renderBoard() {
   els.board.replaceChildren(fragment);
   els.resign.disabled = !activeGame || gameState?.status !== 'started';
   els.lichessGame.hidden = !activeGame;
+  els.gameActions.hidden = !activeGame || gameState?.status !== 'started';
+  els.panelTitle.textContent = activeGame ? 'Game in progress' : 'Play chess';
   if (activeGame) els.lichessGame.href = `https://lichess.org/${activeGame.id}`;
+  renderMoveList(position.moves);
   renderClocks(position.turn);
+}
+
+function renderMoveList(moves) {
+  const fragment = document.createDocumentFragment();
+  for (let index = 0; index < moves.length; index += 2) {
+    const item = document.createElement('li');
+    const number = document.createElement('span');
+    number.className = 'move-number';
+    number.textContent = `${Math.floor(index / 2) + 1}.`;
+    const whiteMove = document.createElement('span');
+    whiteMove.textContent = moves[index];
+    const blackMove = document.createElement('span');
+    blackMove.textContent = moves[index + 1] || '';
+    item.append(number, whiteMove, blackMove);
+    fragment.append(item);
+  }
+  els.moveList.replaceChildren(fragment);
+  els.moveList.hidden = moves.length === 0;
+  els.moveListEmpty.hidden = moves.length > 0;
 }
 
 function formatClock(ms) {
@@ -495,6 +523,11 @@ async function startGame(game) {
   gameState = undefined;
   els.player.textContent = `You (${playerColor})`;
   els.opponent.textContent = game.opponent?.username || 'Opponent';
+  els.moveList.replaceChildren();
+  els.moveList.hidden = true;
+  els.moveListEmpty.hidden = false;
+  els.gameActions.hidden = false;
+  els.panelTitle.textContent = 'Game in progress';
   const topRow = els.opponent.parentElement;
   const bottomRow = els.player.parentElement;
   topRow.append(els.opponent, playerColor === 'white' ? els.blackClock : els.whiteClock);
@@ -616,6 +649,25 @@ async function resign() {
   }
 }
 
+async function gameAction(action) {
+  if (!activeGame || gameState?.status !== 'started') return;
+  const labels = { draw: 'Offer a draw?', takeback: 'Offer a takeback?' };
+  if (!confirm(labels[action])) return;
+  try {
+    const response = await fetch(`${API}/board/game/${encodeURIComponent(activeGame.id)}/${action}/yes`, {
+      method: 'POST',
+      headers: authHeaders(),
+    });
+    if (!response.ok)
+      throw new Error(
+        `Could not ${action === 'draw' ? 'offer a draw' : 'offer a takeback'}: ${await response.text()}`,
+      );
+    setStatus(action === 'draw' ? 'Draw offer sent.' : 'Takeback offer sent.');
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
 async function logout() {
   clearError();
   const token = accessToken;
@@ -635,6 +687,11 @@ async function logout() {
   els.cancelSeek.hidden = true;
   els.player.textContent = 'You';
   els.opponent.textContent = 'Opponent';
+  els.panelTitle.textContent = 'Play chess';
+  els.moveList.replaceChildren();
+  els.moveList.hidden = true;
+  els.moveListEmpty.hidden = false;
+  els.gameActions.hidden = true;
   renderBoard();
   els.whiteClock.textContent = '—:——';
   els.blackClock.textContent = '—:——';
@@ -665,6 +722,8 @@ async function init() {
     setStatus('Search canceled.');
   });
   els.resign.addEventListener('click', () => void resign());
+  $('offer-draw').addEventListener('click', () => void gameAction('draw'));
+  $('offer-takeback').addEventListener('click', () => void gameAction('takeback'));
 
   const saved = getToken();
   if (saved) {

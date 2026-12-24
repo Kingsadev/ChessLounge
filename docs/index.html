@@ -13,12 +13,22 @@
     <script src="./app.js" defer></script>
   </head>
   <body>
-    <main class="shell">
+    <div class="shell">
       <header class="topbar">
         <a class="brand" href="./">
           <img src="./rook.svg" alt="" />
           <span>ChessLounge</span>
         </a>
+        <nav class="topnav" aria-label="Main navigation">
+          <a class="nav-link active" href="./" aria-current="page">Play</a>
+          <a class="nav-link" href="https://lichess.org/training" target="_blank" rel="noopener">Puzzles</a>
+          <a class="nav-link" href="https://lichess.org/learn" target="_blank" rel="noopener">Learn</a>
+          <a class="nav-link" href="https://lichess.org/broadcast" target="_blank" rel="noopener">Watch</a>
+          <a class="nav-link" href="https://lichess.org/team" target="_blank" rel="noopener">Community</a>
+          <a class="nav-link nav-tools" href="https://lichess.org/opening" target="_blank" rel="noopener"
+            >Tools</a
+          >
+        </nav>
         <div class="account">
           <span id="account-name" class="account-name"></span>
           <button id="login" class="button button-primary" type="button">Sign in with Lichess</button>
@@ -26,87 +36,151 @@
         </div>
       </header>
 
-      <section class="intro">
-        <p class="eyebrow">Lichess-powered play</p>
-        <h1>Chess, in your lounge.</h1>
-        <p>
-          Sign in with Lichess to find a game. Lichess runs the game and keeps your account data; ChessLounge
-          is the interface.
-        </p>
-      </section>
+      <div class="app-layout">
+        <nav class="side-nav" aria-label="ChessLounge sections">
+          <a class="side-link active" href="./" aria-current="page"><span class="side-icon">♟</span> Play</a>
+          <a class="side-link" href="https://lichess.org/training" target="_blank" rel="noopener"
+            ><span class="side-icon">◈</span> Puzzles</a
+          >
+          <a class="side-link" href="https://lichess.org/learn" target="_blank" rel="noopener"
+            ><span class="side-icon">▤</span> Learn</a
+          >
+          <a class="side-link" href="https://lichess.org/broadcast" target="_blank" rel="noopener"
+            ><span class="side-icon">◉</span> Watch</a
+          >
+          <a class="side-link" href="https://lichess.org/team" target="_blank" rel="noopener"
+            ><span class="side-icon">♙</span> Community</a
+          >
+          <a class="side-link" href="https://lichess.org/opening" target="_blank" rel="noopener"
+            ><span class="side-icon">⌕</span> Tools</a
+          >
+          <div class="side-divider"></div>
+          <a
+            class="side-link side-secondary"
+            href="https://lichess.org/tournament"
+            target="_blank"
+            rel="noopener"
+            >Tournaments</a
+          >
+          <a class="side-link side-secondary" href="https://lichess.org/study" target="_blank" rel="noopener"
+            >Studies</a
+          >
+          <div class="side-note">
+            <span class="online-dot"></span>
+            <span>Powered by Lichess</span>
+          </div>
+          <a
+            class="license-link"
+            href="https://github.com/Kingsadev/ChessLounge"
+            target="_blank"
+            rel="noopener"
+            >Open source</a
+          >
+        </nav>
 
-      <section class="play-layout" aria-label="Play chess">
-        <div class="board-wrap">
-          <div class="player-row">
-            <span id="opponent-name">Opponent</span>
-            <strong id="black-clock" class="clock">—:——</strong>
-          </div>
-          <div id="board" class="board" role="grid" aria-label="Chess board"></div>
-          <div class="player-row">
-            <span id="player-name">You</span>
-            <strong id="white-clock" class="clock">—:——</strong>
-          </div>
-          <div class="board-actions">
-            <a
-              id="lichess-game"
-              class="button button-quiet"
-              href="https://lichess.org"
-              target="_blank"
-              rel="noopener"
-              hidden
-              >Open on Lichess</a
-            >
-            <button id="resign" class="button button-danger" type="button" disabled>Resign</button>
-          </div>
-        </div>
-
-        <aside class="panel">
-          <p class="eyebrow">Your next game</p>
-          <h2>Find an opponent</h2>
-          <form id="seek-form">
-            <label for="minutes">Time control</label>
-            <div class="form-row">
-              <select id="minutes" name="minutes">
-                <option value="10" selected>10 minutes</option>
-                <option value="15">15 minutes</option>
-                <option value="20">20 minutes</option>
-              </select>
-              <label class="increment-label" for="increment">+ seconds</label>
-              <select id="increment" name="increment" aria-label="Increment in seconds">
-                <option value="0" selected>0</option>
-                <option value="2">2</option>
-                <option value="5">5</option>
-              </select>
+        <main class="play-layout" aria-label="Play chess">
+          <section class="board-column" aria-label="Chess game">
+            <div class="player-row player-top">
+              <div class="player-identity">
+                <span class="avatar opponent-avatar">♟</span>
+                <span id="opponent-name">Opponent</span>
+                <span id="opponent-rating" class="rating"></span>
+              </div>
+              <strong id="black-clock" class="clock">—:——</strong>
             </div>
-            <label for="promotion">Promote pawns to</label>
-            <select id="promotion" name="promotion" class="promotion-select" aria-label="Promotion piece">
-              <option value="q" selected>Queen</option>
-              <option value="r">Rook</option>
-              <option value="b">Bishop</option>
-              <option value="n">Knight</option>
-            </select>
-            <button id="seek" class="button button-primary button-wide" type="submit" disabled>
-              Find a game
-            </button>
-            <button id="cancel-seek" class="button button-quiet button-wide" type="button" hidden>
-              Cancel search
-            </button>
-          </form>
-          <p id="status" class="status" role="status" aria-live="polite">Sign in to start playing.</p>
-          <p id="error" class="error" role="alert" hidden></p>
-          <p class="fine-print">
-            This joins Lichess's public matchmaking queue with Lichess players. Board API seeks require Rapid
-            time controls (10 minutes or longer). Games are unrated standard chess. Keep this tab open while
-            searching and playing. Your Lichess access token stays in this browser session.
-          </p>
-        </aside>
-      </section>
-      <footer>
-        Games are played on Lichess using its
-        <a href="https://lichess.org/api#tag/Board" target="_blank" rel="noopener">Board API</a>. Piece
-        artwork: Cburnett by Colin M. L. Burnett (<a href="./pieces/cburnett/COPYING">GPLv2+ license</a>).
-        <a href="https://github.com/Kingsadev/ChessLounge" target="_blank" rel="noopener">Source</a>
-      </footer>
-    </main>
+            <div id="board" class="board" role="grid" aria-label="Chess board"></div>
+            <div class="player-row player-bottom">
+              <div class="player-identity">
+                <span class="avatar user-avatar"><img src="./rook.svg" alt="" /></span>
+                <span id="player-name">You</span>
+                <span id="player-rating" class="rating"></span>
+              </div>
+              <strong id="white-clock" class="clock">—:——</strong>
+            </div>
+            <div class="board-actions">
+              <button id="resign" class="button button-quiet" type="button" disabled>Resign</button>
+              <a
+                id="lichess-game"
+                class="button button-quiet"
+                href="https://lichess.org"
+                target="_blank"
+                rel="noopener"
+                hidden
+                >View on Lichess ↗</a
+              >
+            </div>
+          </section>
+
+          <aside class="game-panel">
+            <nav class="panel-tabs" aria-label="Play options">
+              <span class="panel-tab active" aria-current="page">Quick pairing</span>
+              <a class="panel-tab" href="https://lichess.org/lobby" target="_blank" rel="noopener">Lobby</a>
+            </nav>
+            <section class="panel-section">
+              <div class="panel-heading">
+                <h1 id="panel-title">Play chess</h1>
+                <span class="online-count"><span class="online-dot"></span> Lichess pool</span>
+              </div>
+              <p class="panel-copy">Find a game against a random Lichess player.</p>
+              <form id="seek-form">
+                <label class="field-label" for="minutes">Time control</label>
+                <div class="form-row">
+                  <select id="minutes" name="minutes">
+                    <option value="10" selected>10 min</option>
+                    <option value="15">15 min</option>
+                    <option value="20">20 min</option>
+                  </select>
+                  <span class="increment-separator">+</span>
+                  <select id="increment" name="increment" aria-label="Increment in seconds">
+                    <option value="0" selected>0 sec</option>
+                    <option value="2">2 sec</option>
+                    <option value="5">5 sec</option>
+                  </select>
+                </div>
+                <label class="field-label" for="promotion">Promotion</label>
+                <select id="promotion" name="promotion" class="promotion-select" aria-label="Promotion piece">
+                  <option value="q" selected>Queen</option>
+                  <option value="r">Rook</option>
+                  <option value="b">Bishop</option>
+                  <option value="n">Knight</option>
+                </select>
+                <button id="seek" class="button button-primary button-wide" type="submit" disabled>
+                  Sign in to play
+                </button>
+                <button id="cancel-seek" class="button button-quiet button-wide" type="button" hidden>
+                  Cancel search
+                </button>
+              </form>
+              <p id="status" class="status" role="status" aria-live="polite">
+                Sign in with Lichess to join the player pool.
+              </p>
+              <p id="error" class="error" role="alert" hidden></p>
+              <div id="game-actions" class="game-actions" hidden>
+                <button id="offer-draw" class="game-action" type="button" aria-label="Offer draw">
+                  ½ Draw
+                </button>
+                <button id="offer-takeback" class="game-action" type="button" aria-label="Offer takeback">
+                  ↶ Takeback
+                </button>
+              </div>
+              <div class="move-list-wrap">
+                <h2 class="section-heading">Moves</h2>
+                <ol id="move-list" class="move-list" aria-label="Move history"></ol>
+                <p id="move-list-empty" class="move-list-empty">Your game moves will appear here.</p>
+              </div>
+            </section>
+            <section class="panel-footer">
+              <p>Casual · Unrated · Standard chess</p>
+              <p>
+                Powered by the
+                <a href="https://lichess.org/api#tag/Board" target="_blank" rel="noopener"
+                  >Lichess Board API</a
+                >. Piece art: Cburnett (<a href="./pieces/cburnett/COPYING">GPLv2+ license</a>).
+              </p>
+            </section>
+          </aside>
+        </main>
+      </div>
+    </div>
   </body>
 </html>
